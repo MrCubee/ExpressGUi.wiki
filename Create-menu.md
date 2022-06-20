@@ -40,3 +40,44 @@ public class YourMenu extends ChestMenu {
     }
 }
 ```
+
+## Instantiate and open your menu
+```java
+import fr.mrcubee.menu.Menus;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class YourPlugin extends JavaPlugin implements Listener {
+
+    private Menus manager;
+
+    @Override
+    public void onEnable() {
+        /*
+         * Create in your plugin the instance of the manager which will allow you to process the events of your different menus.
+         * It will need to be accessible wherever you want to create menus.
+         */
+        this.manager = new Menus();
+        
+        /*
+         * The handler needs to be registered as a listener of your plugin.
+         */
+        getServer().getPluginManager().registerEvents(this.manager, this);
+    }
+
+    @EventHandler
+    public void playerJoin(final PlayerJoinEvent event) {
+        /*
+         * Create a new registered instance of your menu.
+         */
+        YourMenu menu = this.manager.createMenu(YourMenu.class);
+
+        /*
+         * Opens your menu to the player.
+         */
+        event.getPlayer().openInventory(menu.getInventory());
+    }
+}
+```
